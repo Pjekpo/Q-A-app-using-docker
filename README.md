@@ -39,14 +39,22 @@ You need [Docker Desktop](https://www.docker.com/products/docker-desktop/).
 ```bash
 git clone https://github.com/Pjekpo/Q-A-app-using-docker.git
 cd Q-A-app-using-docker
+cp .env.example .env
+```
+
+Open `.env` and set your own database passwords, then start everything:
+
+```bash
 docker compose up --build
 ```
 
-Then load the schema and sample data into the database container (first run only):
+Then load the schema and sample data into the database container (first run only; use Git Bash on Windows):
 
 ```bash
-docker exec -i mysql-db mysql -uroot -prootpassword < data.sql
+docker exec -i mysql-db sh -c 'mysql -uroot -p"$MYSQL_ROOT_PASSWORD"' < data.sql
 ```
+
+The passwords live only in `.env`, which is not committed. MySQL sets them the first time the database is created, so if you change them later, run `docker compose down -v` first (this deletes the local database) and start again.
 
 Open:
 

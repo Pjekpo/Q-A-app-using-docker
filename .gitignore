@@ -1,2 +1,5 @@
 # Local tool settings
 .claude/
+
+# Local passwords (copy .env.example to .env)
+.env

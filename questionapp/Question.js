@@ -15,7 +15,7 @@ const PORT = 3000
 const conStr = {
   host: 'mysql-db',        // Hostname (likely a Docker service name)
   user: 'admin',           // MySQL username
-  password: 'Pj41142$',    // MySQL password
+  password: process.env.DB_PASSWORD,    // MySQL password, passed in by docker-compose from .env
   database: 'data'         // Database name
 }
 

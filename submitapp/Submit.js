@@ -8,7 +8,7 @@ const PORT = 3200;
 const conStr = {
   host: 'mysql-db',
   user: 'admin',
-  password: 'Pj41142$',
+  password: process.env.DB_PASSWORD, // passed in by docker-compose from .env
   database: 'data'
 };
 
